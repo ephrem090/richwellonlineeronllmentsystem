@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Richwell Colleges | Student Enrollment System</title>
+<style>
+:root{--purple:#5a189a;--deep:#240046;--violet:#7209b7;--gold:#ffd60a;--light:#f5edff}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{min-height:100vh;background:linear-gradient(135deg,#240046,#5a189a,#9d4edd);color:#222}
+header{background:linear-gradient(90deg,#240046,#5a189a);color:#fff;text-align:center;padding:25px 15px;border-bottom:5px solid var(--gold)}
+.header-logo{width:105px;height:105px;object-fit:contain;display:block;margin:0 auto 12px;background:#fff;border-radius:50%;padding:7px;border:3px solid var(--gold)}
+header h1{color:var(--gold);margin-bottom:8px}
+.container{width:92%;max-width:1050px;margin:30px auto}
+.card{background:#fff;padding:30px;border-radius:15px;box-shadow:0 8px 25px #0004;margin-bottom:25px}
+h2{color:var(--purple);margin-bottom:20px;text-align:center}
+h3{color:var(--purple);margin:20px 0 12px}
+label{display:block;font-weight:bold;margin:13px 0 6px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #ccc;border-radius:7px;font-size:15px;background:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid #c9a5ef;border-color:var(--violet)}
+textarea{min-height:95px;resize:vertical}
+button{border:0;padding:12px 18px;border-radius:7px;background:var(--purple);color:#fff;font-size:15px;font-weight:bold;cursor:pointer;margin:8px 5px 0 0}
+button:hover{background:var(--deep)}
+.gold{background:var(--gold);color:var(--deep)}.gold:hover{background:#e6bd00}
+.secondary{background:#777}.danger{background:#b42318}
+.hidden{display:none!important}.center{text-align:center}
+.note{background:var(--light);border-left:5px solid var(--gold);padding:13px;border-radius:6px;margin:15px 0;font-size:14px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}
+.full{grid-column:1/-1}
+.menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:20px}
+.menu-option{background:var(--light);border:2px solid var(--purple);border-radius:10px;padding:20px;text-align:center}
+.menu-option h3{margin:0 0 8px}.menu-option button{width:100%}
+.info-line{background:var(--light);padding:12px;border-radius:7px;margin:8px 0;overflow-wrap:anywhere}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin-top:15px;font-size:14px}
+th,td{border:1px solid #ddd;padding:10px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+th{background:var(--purple);color:#fff}
+tr:nth-child(even){background:#f8f3ff}
+.status{display:inline-block;padding:5px 9px;border-radius:5px;background:#eee;font-weight:bold;font-size:12px}
+footer{text-align:center;padding:20px;color:#fff;font-size:13px}
+@media(max-width:650px){.form-grid,.menu-grid{grid-template-columns:1fr}.full{grid-column:auto}.card{padding:20px 15px}header h1{font-size:22px}.header-logo{width:82px;height:82px}button{width:100%;margin:6px 0}.table-wrap table{font-size:12px}}
+</style>
+</head>
+<body>
+<header>
+<img src="richwell-logo.png" alt="Richwell Colleges Logo" class="header-logo">
+<h1>RICHWELL COLLEGES INCORPORATED</h1>
+<p>Gen. Alejo Santos Road, San Jose, Plaridel, Bulacan</p>
+<p>College Student Enrollment System</p>
+</header>
+
+<main class="container">
+<section id="homePage" class="card center">
+<h2>Welcome to Richwell Colleges!</h2>
+<p>Student Online Enrollment Portal</p>
+<div class="note">Register an account or log in to access the Student Dashboard.</div>
+<button onclick="showPage('registerPage')">Student Registration</button>
+<button class="gold" onclick="showPage('loginPage')">Student Login</button><br>
+<button class="secondary" onclick="showPage('registrarLoginPage')">Registrar Login</button>
+</section>
+
+<section id="registerPage" class="card hidden">
+<h2>Student Registration</h2>
+<form id="registerForm">
+<label>Complete Name</label><input type="text" id="regName" required autocomplete="name">
+<label>Email Address</label><input type="email" id="regEmail" required autocomplete="email">
+<label>Password</label><input type="password" id="regPassword" minlength="8" required autocomplete="new-password">
+<label>Confirm Password</label><input type="password" id="confirmPassword" minlength="8" required autocomplete="new-password">
+<button type="submit" class="gold">Create Account</button>
+<button type="button" class="secondary" onclick="showPage('homePage')">Back</button>
+</form>
+</section>
+
+<section id="loginPage" class="card hidden">
+<h2>Student Login</h2>
+<form id="loginForm">
+<label>Email Address</label><input type="email" id="loginEmail" required autocomplete="username">
+<label>Password</label><input type="password" id="loginPassword" required autocomplete="current-password">
+<button type="submit">Login</button>
+<button type="button" class="secondary" onclick="showPage('homePage')">Back</button>
+</form>
+</section>
+
+<section id="studentDashboard" class="card hidden">
+<h2>Student Dashboard</h2>
+<div class="info-line"><strong>Student Name:</strong> <span id="dashboardName"></span></div>
+<div class="info-line"><strong>Student ID:</strong> <span id="dashboardID"></span></div>
+<div class="info-line"><strong>Email:</strong> <span id="dashboardEmail"></span></div>
+<h3>Select Enrollment Type</h3>
+<div class="menu-grid">
+<div class="menu-option"><h3>Freshman</h3><p>For new college students.</p><button onclick="openEnrollment('Freshman')">Open Form</button></div>
+<div class="menu-option"><h3>Old Student</h3><p>For currently enrolled or returning students.</p><button onclick="openEnrollment('Old Student')">Open Form</button></div>
+<div class="menu-option"><h3>Transferee</h3><p>For students transferring from another school.</p><button onclick="openEnrollment('Transferee')">Open Form</button></div>
+<div class="menu-option"><h3>Drop Out / Withdrawal</h3><p>For students requesting withdrawal.</p><button onclick="openEnrollment('Drop Out / Withdrawal')">Open Form</button></div>
+</div>
+<h3>My Submitted Applications</h3><div id="myApplications"></div>
+<button class="danger" onclick="logout()">Logout</button>
+</section>
+
+<section id="enrollmentPage" class="card hidden">
+<h2 id="enrollmentTitle">Enrollment Form</h2>
+<div class="info-line"><strong>Student ID:</strong> <span id="formStudentID"></span></div>
+<div class="note">Complete the required information. Select your college course and year level where requested.</div>
+<form id="enrollmentForm">
+<div id="dynamicFields" class="form-grid"></div>
+<div class="note full">
+<strong>Data Privacy Notice</strong>
+<p>Information entered in this form is for enrollment processing and student-record management. For this demo, do not enter real sensitive personal information.</p>
+<label style="font-weight:normal"><input type="checkbox" id="privacyConsent" required style="width:auto"> I have read and understood the notice.</label>
+</div>
+<button type="submit" class="gold">Submit Application</button>
+<button type="button" class="secondary" onclick="showStudentDashboard()">Back to Dashboard</button>
+</form>
+</section>
+
+<section id="registrarLoginPage" class="card hidden">
+<h2>Registrar Login</h2>
+<form id="registrarLoginForm">
+<label>Registrar Email</label><input type="email" id="registrarEmail" required>
+<label>Password</label><input type="password" id="registrarPassword" required>
+<button type="submit">Login</button>
+<button type="button" class="secondary" onclick="showPage('homePage')">Back</button>
+</form>
+<div class="note">Demo Registrar Account:<br>Email: registrar@college.test<br>Password: reg123</div>
+</section>
+
+<section id="registrarDashboard" class="card hidden">
+<h2>Registrar Dashboard</h2>
+<p>Review student applications and update their status.</p>
+<button onclick="displayRegistrarApplications()">Refresh Records</button>
+<div id="registrarApplications"></div>
+<button class="danger" onclick="registrarLogout()">Logout</button>
+</section>
+</main>
+<footer>© 2026 Richwell Colleges Incorporated</footer>
+
+<script>
+"use strict";
+const ACCOUNT_KEY="rciAccounts";
+const SUBMISSION_KEY="rciSubmissions";
+const courses=[
+"BS Information Technology",
+"BS Hospitality Management",
+"BS Tourism Management",
+"BS Business Administration",
+"BS Accounting Technology"
+];
+const yearLevels=["1st Year","2nd Year","3rd Year","4th Year"];
+const semesters=["1st Semester","2nd Semester","Summer"];
+const pageIDs=["homePage","registerPage","loginPage","studentDashboard","enrollmentPage","registrarLoginPage","registrarDashboard"];
+let currentStudent=null;
+let selectedEnrollmentType="";
+
+function getAccounts(){return JSON.parse(localStorage.getItem(ACCOUNT_KEY)||"[]");}
+function saveAccounts(data){localStorage.setItem(ACCOUNT_KEY,JSON.stringify(data));}
+function getSubmissions(){return JSON.parse(localStorage.getItem(SUBMISSION_KEY)||"[]");}
+function saveSubmissions(data){localStorage.setItem(SUBMISSION_KEY,JSON.stringify(data));}
+function showPage(id){
+  pageIDs.forEach(page=>document.getElementById(page).classList.add("hidden"));
+  document.getElementById(id).classList.remove("hidden");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function escapeHTML(value){
+  return String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+}
+function generateStudentID(){
+  const max=getAccounts().reduce((highest,account)=>{
+    const match=String(account.id||"").match(/^RCI-2026-(\d+)$/);
+    return match?Math.max(highest,Number(match[1])):highest;
+  },0);
+  return "RCI-2026-"+String(max+1).padStart(4,"0");
+}
+
+document.getElementById("registerForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  const name=document.getElementById("regName").value.trim();
+  const email=document.getElementById("regEmail").value.trim().toLowerCase();
+  const password=document.getElementById("regPassword").value;
+  const confirm=document.getElementById("confirmPassword").value;
+  if(password!==confirm){alert("Passwords do not match.");return;}
+  const accounts=getAccounts();
+  if(accounts.some(account=>account.email.toLowerCase()===email)){alert("This email is already registered.");return;}
+  const student={id:generateStudentID(),name,email,password};
+  accounts.push(student);saveAccounts(accounts);
+  alert("Registration successful!\nYour Student ID is: "+student.id);
+  this.reset();showPage("loginPage");
+});
+
+document.getElementById("loginForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  const email=document.getElementById("loginEmail").value.trim().toLowerCase();
+  const password=document.getElementById("loginPassword").value;
+  const student=getAccounts().find(account=>account.email.toLowerCase()===email&&account.password===password);
+  if(!student){alert("Invalid email or password.");return;}
+  // Assign an ID to older demo accounts that may not have one.
+  if(!student.id){
+    const accounts=getAccounts();
+    const index=accounts.findIndex(a=>a.email.toLowerCase()===email);
+    accounts[index].id=generateStudentID();saveAccounts(accounts);
+    currentStudent=accounts[index];
+  }else{currentStudent=student;}
+  this.reset();showStudentDashboard();
+});
+
+function showStudentDashboard(){
+  if(!currentStudent){showPage("loginPage");return;}
+  document.getElementById("dashboardName").textContent=currentStudent.name;
+  document.getElementById("dashboardID").textContent=currentStudent.id;
+  document.getElementById("dashboardEmail").textContent=currentStudent.email;
+  displayMyApplications();showPage("studentDashboard");
+}
+function field(label,name,type="text",required=true,full=false,placeholder=""){
+  return `<div class="${full?"full":""}"><label>${escapeHTML(label)}${required?" *":""}</label><input type="${type}" name="${escapeHTML(name)}" ${required?"required":""} placeholder="${escapeHTML(placeholder)}"></div>`;
+}
+function selectField(label,name,options,required=true,full=false){
+  return `<div class="${full?"full":""}"><label>${escapeHTML(label)}${required?" *":""}</label><select name="${escapeHTML(name)}" ${required?"required":""}><option value="">-- Select ${escapeHTML(label)} --</option>${options.map(option=>`<option value="${escapeHTML(option)}">${escapeHTML(option)}</option>`).join("")}</select></div>`;
+}
+function textareaField(label,name,required=true,full=true,placeholder=""){
+  return `<div class="${full?"full":""}"><label>${escapeHTML(label)}${required?" *":""}</label><textarea name="${escapeHTML(name)}" ${required?"required":""} placeholder="${escapeHTML(placeholder)}"></textarea></div>`;
+}
+function getFormFields(type){
+  const gender=selectField("Gender","Gender",["Male","Female","Prefer not to say"]);
+  const course=selectField("Course","Course",courses,true,true);
+  const year=selectField("Year Level","Year Level",yearLevels,true);
+  if(type==="Freshman")return `
+    ${field("Complete Name","Complete Name")}
+    ${field("Date of Birth","Date of Birth","date")}
+    ${gender}
+    ${textareaField("Complete Address","Complete Address")}
+    ${field("Contact Number","Contact Number","tel")}
+    ${field("Email Address","Email Address","email")}
+    ${field("Parent/Guardian Name","Parent/Guardian Name")}
+    ${field("Parent/Guardian Contact Number","Parent/Guardian Contact Number","tel")}
+    ${field("Previous School","Previous School")}
+    ${year}
+    ${course}`;
+  if(type==="Old Student")return `
+    ${field("Student ID","Student ID")}
+    ${field("Complete Name","Complete Name")}
+    ${field("Previous Course","Previous Course")}
+    ${selectField("Current Year Level","Current Year Level",yearLevels)}
+    ${selectField("Current Course","Current Course",courses)}
+    ${field("Contact Number","Contact Number","tel")}
+    ${field("Email Address","Email Address","email")}
+    ${textareaField("Subjects / Enrollment Details","Subjects / Enrollment Details")}`;
+  if(type==="Transferee")return `
+    ${field("Complete Name","Complete Name")}
+    ${field("Date of Birth","Date of Birth","date")}
+    ${gender}
+    ${textareaField("Complete Address","Complete Address")}
+    ${field("Contact Number","Contact Number","tel")}
+    ${field("Email Address","Email Address","email")}
+    ${field("Previous School Name","Previous School Name")}
+    ${textareaField("Previous School Address","Previous School Address")}
+    ${field("Previous Course","Previous Course")}
+    ${field("Last Year Attended","Last Year Attended","text",true,false,"Example: 2025-2026")}
+    ${field("Units Earned (College)","Units Earned (College)","number",false)}
+    ${year}
+    ${course}
+    ${textareaField("Parent/Guardian Information","Parent/Guardian Information",false)}`;
+  if(type==="Drop Out / Withdrawal")return `
+    ${field("Student ID","Student ID")}
+    ${field("Complete Name","Complete Name")}
+    ${selectField("Current Course","Current Course",courses)}
+    ${selectField("Current Year Level","Current Year Level",yearLevels)}
+    ${selectField("Semester","Semester",semesters)}
+    ${field("Academic Year","Academic Year","text",true,false,"Example: 2026-2027")}
+    ${field("Date of Withdrawal","Date of Withdrawal","date")}
+    ${textareaField("Reason for Withdrawal","Reason for Withdrawal")}
+    ${selectField("Type of Request","Type of Request",["Drop Out","Withdrawal","Temporary Leave of Absence"])}
+    ${field("Contact Number","Contact Number","tel")}
+    ${field("Email Address","Email Address","email")}
+    ${textareaField("Additional Explanation","Additional Explanation",false)}`;
+  return "";
+}
+function openEnrollment(type){
+  if(!currentStudent){alert("Please log in first.");showPage("loginPage");return;}
+  selectedEnrollmentType=type;
+  document.getElementById("enrollmentTitle").textContent=type+" Form";
+  document.getElementById("formStudentID").textContent=currentStudent.id;
+  const form=document.getElementById("enrollmentForm");
+  form.reset();
+  document.getElementById("dynamicFields").innerHTML=getFormFields(type);
+  const idInput=form.querySelector('[name="Student ID"]');
+  if(idInput){idInput.value=currentStudent.id;idInput.readOnly=true;}
+  const nameInput=form.querySelector('[name="Complete Name"]');
+  if(nameInput){nameInput.value=currentStudent.name;nameInput.readOnly=true;}
+  const emailInput=form.querySelector('[name="Email Address"]');
+  if(emailInput){emailInput.value=currentStudent.email;emailInput.readOnly=true;}
+  showPage("enrollmentPage");
+}
+document.getElementById("enrollmentForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  if(!currentStudent){alert("Please log in again.");showPage("loginPage");return;}
+  if(!document.getElementById("privacyConsent").checked){alert("Please accept the notice.");return;}
+  const details={};
+  new FormData(this).forEach((value,key)=>{details[key]=String(value).trim();});
+  details["Account Student ID"]=currentStudent.id;
+  const submissions=getSubmissions();
+  submissions.push({
+    applicationID:"APP-"+Date.now(),
+    studentID:currentStudent.id,
+    accountName:currentStudent.name,
+    accountEmail:currentStudent.email,
+    type:selectedEnrollmentType,
+    details,
+    status:"Pending",
+    dateSubmitted:new Date().toLocaleString()
+  });
+  saveSubmissions(submissions);
+  alert("Your application has been submitted successfully.");
+  this.reset();showStudentDashboard();
+});
+
+function displayMyApplications(){
+  const area=document.getElementById("myApplications");
+  const apps=getSubmissions().filter(app=>app.studentID===currentStudent.id);
+  if(!apps.length){area.innerHTML="<p>No submitted applications yet.</p>";return;}
+  area.innerHTML=apps.map(app=>`
+    <div class="info-line">
+      <strong>${escapeHTML(app.type)}</strong><br>
+      Application ID: ${escapeHTML(app.applicationID)}<br>
+      Student ID: ${escapeHTML(app.studentID)}<br>
+      Date Submitted: ${escapeHTML(app.dateSubmitted)}<br>
+      Status: <span class="status">${escapeHTML(app.status)}</span>
+    </div>`).join("");
+}
+function logout(){currentStudent=null;document.getElementById("loginForm").reset();showPage("homePage");}
+
+document.getElementById("registrarLoginForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  const email=document.getElementById("registrarEmail").value.trim().toLowerCase();
+  const password=document.getElementById("registrarPassword").value;
+  if(email==="registrar@college.test"&&password==="reg123"){
+    this.reset();displayRegistrarApplications();showPage("registrarDashboard");
+  }else alert("Invalid registrar email or password.");
+});
+function displayRegistrarApplications(){
+  const area=document.getElementById("registrarApplications");
+  const apps=getSubmissions();
+  if(!apps.length){area.innerHTML="<p>No student applications submitted yet.</p>";return;}
+  area.innerHTML=apps.map((app,index)=>{
+    const details=Object.entries(app.details||{}).map(([key,value])=>`
+      <tr><td><strong>${escapeHTML(key)}</strong></td><td>${escapeHTML(value)}</td></tr>`).join("");
+    return `<article class="card" style="border:1px solid #ddd;box-shadow:none;padding:18px">
+      <h3>${escapeHTML(app.type)}</h3>
+      <p><strong>Application ID:</strong> ${escapeHTML(app.applicationID)}</p>
+      <p><strong>Student Name:</strong> ${escapeHTML(app.accountName)}</p>
+      <p><strong>Student ID:</strong> ${escapeHTML(app.studentID)}</p>
+      <p><strong>Email:</strong> ${escapeHTML(app.accountEmail)}</p>
+      <p><strong>Date Submitted:</strong> ${escapeHTML(app.dateSubmitted)}</p>
+      <p><strong>Status:</strong> <span class="status">${escapeHTML(app.status)}</span></p>
+      <h3>Submitted Form Details</h3>
+      <div class="table-wrap"><table><tbody>${details}</tbody></table></div>
+      <label for="status-${index}">Update Application Status</label>
+      <select id="status-${index}">
+        ${["Pending","Under Review","Approved","Rejected"].map(status=>`<option value="${status}" ${app.status===status?"selected":""}>${status}</option>`).join("")}
+      </select>
+      <button onclick="updateApplicationStatus('${escapeHTML(app.applicationID)}','status-${index}')">Update Status</button>
+    </article>`;
+  }).join("");
+}
+function updateApplicationStatus(applicationID,selectID){
+  const apps=getSubmissions();
+  const app=apps.find(item=>item.applicationID===applicationID);
+  if(!app)return;
+  app.status=document.getElementById(selectID).value;
+  saveSubmissions(apps);
+  alert("Application status updated.");
+  displayRegistrarApplications();
+}
+function registrarLogout(){document.getElementById("registrarLoginForm").reset();showPage("homePage");}
+</script>
+</body>
+</html>
